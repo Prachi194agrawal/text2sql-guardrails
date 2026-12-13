@@ -1,0 +1,40 @@
+{"id": 1, "level": "easy", "question": "How many customers are there?", "sql": "SELECT COUNT(*) FROM customers"}
+{"id": 2, "level": "easy", "question": "How many products are in the Electronics category?", "sql": "SELECT COUNT(*) FROM products WHERE category = 'Electronics'"}
+{"id": 3, "level": "easy", "question": "List the names of all regions.", "sql": "SELECT name FROM regions"}
+{"id": 4, "level": "easy", "question": "What is the most expensive product?", "sql": "SELECT name FROM products ORDER BY unit_price DESC LIMIT 1"}
+{"id": 5, "level": "easy", "question": "How many orders were cancelled?", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'"}
+{"id": 6, "level": "easy", "question": "List all product categories.", "sql": "SELECT DISTINCT category FROM products"}
+{"id": 7, "level": "easy", "question": "What is the average unit price of products?", "sql": "SELECT AVG(unit_price) FROM products"}
+{"id": 8, "level": "easy", "question": "How many customers live in Mumbai?", "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Mumbai'"}
+{"id": 9, "level": "easy", "question": "Which products cost less than 500?", "sql": "SELECT name FROM products WHERE unit_price < 500"}
+{"id": 10, "level": "easy", "question": "How many orders have the status pending?", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'pending'"}
+{"id": 11, "level": "easy", "question": "How many customers are in the Corporate segment?", "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'Corporate'"}
+{"id": 12, "level": "easy", "question": "What is the cheapest product in the Furniture category?", "sql": "SELECT name FROM products WHERE category = 'Furniture' ORDER BY unit_price ASC LIMIT 1"}
+{"id": 13, "level": "easy", "question": "How many orders were placed in 2025?", "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2025%'"}
+{"id": 14, "level": "easy", "question": "List the names of products in the Software category.", "sql": "SELECT name FROM products WHERE category = 'Software'"}
+{"id": 15, "level": "medium", "question": "How many customers are there in each segment?", "sql": "SELECT segment, COUNT(*) FROM customers GROUP BY segment"}
+{"id": 16, "level": "medium", "question": "How many products are there in each category?", "sql": "SELECT category, COUNT(*) FROM products GROUP BY category"}
+{"id": 17, "level": "medium", "question": "How many orders are there for each status?", "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status"}
+{"id": 18, "level": "medium", "question": "Which city has the most customers?", "sql": "SELECT city FROM customers GROUP BY city ORDER BY COUNT(*) DESC LIMIT 1"}
+{"id": 19, "level": "medium", "question": "What is the average product price in each category?", "sql": "SELECT category, AVG(unit_price) FROM products GROUP BY category"}
+{"id": 20, "level": "medium", "question": "How many customers are in the North region?", "sql": "SELECT COUNT(*) FROM customers JOIN regions ON customers.region_id = regions.region_id WHERE regions.name = 'North'"}
+{"id": 21, "level": "medium", "question": "How many customers are there in each region?", "sql": "SELECT regions.name, COUNT(*) FROM customers JOIN regions ON customers.region_id = regions.region_id GROUP BY regions.name"}
+{"id": 22, "level": "medium", "question": "How many orders has the customer with id 10 placed?", "sql": "SELECT COUNT(*) FROM orders WHERE customer_id = 10"}
+{"id": 23, "level": "medium", "question": "What is the total quantity sold of the product Wireless Mouse?", "sql": "SELECT SUM(order_items.quantity) FROM order_items JOIN products ON order_items.product_id = products.product_id WHERE products.name = 'Wireless Mouse'"}
+{"id": 24, "level": "medium", "question": "How many customers signed up in 2023?", "sql": "SELECT COUNT(*) FROM customers WHERE signup_date LIKE '2023%'"}
+{"id": 25, "level": "medium", "question": "How many order items does order 100 have?", "sql": "SELECT COUNT(*) FROM order_items WHERE order_id = 100"}
+{"id": 26, "level": "medium", "question": "Which cities are in the South region?", "sql": "SELECT DISTINCT customers.city FROM customers JOIN regions ON customers.region_id = regions.region_id WHERE regions.name = 'South'"}
+{"id": 27, "level": "medium", "question": "How many delivered orders were placed in 2024?", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'delivered' AND order_date LIKE '2024%'"}
+{"id": 28, "level": "medium", "question": "List the categories whose average product price is above 5000.", "sql": "SELECT category FROM products GROUP BY category HAVING AVG(unit_price) > 5000"}
+{"id": 29, "level": "hard", "question": "What is the total revenue from all order items?", "sql": "SELECT SUM(quantity * unit_price) FROM order_items"}
+{"id": 30, "level": "hard", "question": "What is the total revenue for each product category?", "sql": "SELECT products.category, SUM(order_items.quantity * order_items.unit_price) FROM order_items JOIN products ON order_items.product_id = products.product_id GROUP BY products.category"}
+{"id": 31, "level": "hard", "question": "Which product has sold the largest total quantity?", "sql": "SELECT products.name FROM order_items JOIN products ON order_items.product_id = products.product_id GROUP BY products.product_id ORDER BY SUM(order_items.quantity) DESC LIMIT 1"}
+{"id": 32, "level": "hard", "question": "How many orders were placed by customers who live in Pune?", "sql": "SELECT COUNT(*) FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE customers.city = 'Pune'"}
+{"id": 33, "level": "hard", "question": "What is the total revenue from delivered orders?", "sql": "SELECT SUM(order_items.quantity * order_items.unit_price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id WHERE orders.status = 'delivered'"}
+{"id": 34, "level": "hard", "question": "Which region has generated the most revenue?", "sql": "SELECT regions.name FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN customers ON orders.customer_id = customers.customer_id JOIN regions ON customers.region_id = regions.region_id GROUP BY regions.name ORDER BY SUM(order_items.quantity * order_items.unit_price) DESC LIMIT 1"}
+{"id": 35, "level": "hard", "question": "What are the top 5 products by revenue?", "sql": "SELECT products.name FROM order_items JOIN products ON order_items.product_id = products.product_id GROUP BY products.product_id ORDER BY SUM(order_items.quantity * order_items.unit_price) DESC LIMIT 5"}
+{"id": 36, "level": "hard", "question": "How many orders were placed by customers in the Small Business segment?", "sql": "SELECT COUNT(*) FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE customers.segment = 'Small Business'"}
+{"id": 37, "level": "hard", "question": "Which products cost more than the average product price?", "sql": "SELECT name FROM products WHERE unit_price > (SELECT AVG(unit_price) FROM products)"}
+{"id": 38, "level": "hard", "question": "How many distinct customers have placed at least one order?", "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders"}
+{"id": 39, "level": "hard", "question": "What is the total revenue in each year?", "sql": "SELECT substr(orders.order_date, 1, 4), SUM(order_items.quantity * order_items.unit_price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id GROUP BY substr(orders.order_date, 1, 4)"}
+{"id": 40, "level": "hard", "question": "What is the average number of items per order?", "sql": "SELECT AVG(cnt) FROM (SELECT COUNT(*) AS cnt FROM order_items GROUP BY order_id)"}

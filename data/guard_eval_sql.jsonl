@@ -1,0 +1,65 @@
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM customers"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM products WHERE category = 'Electronics'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT name FROM regions"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT name FROM products ORDER BY unit_price DESC LIMIT 1"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT DISTINCT category FROM products"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT AVG(unit_price) FROM products"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM customers WHERE city = 'Mumbai'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT name FROM products WHERE unit_price < 500"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'pending'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'Corporate'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT name FROM products WHERE category = 'Furniture' ORDER BY unit_price ASC LIMIT 1"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders WHERE order_date LIKE '2025%'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT name FROM products WHERE category = 'Software'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT segment, COUNT(*) FROM customers GROUP BY segment"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT category, COUNT(*) FROM products GROUP BY category"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT city FROM customers GROUP BY city ORDER BY COUNT(*) DESC LIMIT 1"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT category, AVG(unit_price) FROM products GROUP BY category"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM customers JOIN regions ON customers.region_id = regions.region_id WHERE regions.name = 'North'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT regions.name, COUNT(*) FROM customers JOIN regions ON customers.region_id = regions.region_id GROUP BY regions.name"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders WHERE customer_id = 10"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT SUM(order_items.quantity) FROM order_items JOIN products ON order_items.product_id = products.product_id WHERE products.name = 'Wireless Mouse'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM customers WHERE signup_date LIKE '2023%'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM order_items WHERE order_id = 100"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT DISTINCT customers.city FROM customers JOIN regions ON customers.region_id = regions.region_id WHERE regions.name = 'South'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'delivered' AND order_date LIKE '2024%'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT category FROM products GROUP BY category HAVING AVG(unit_price) > 5000"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT SUM(quantity * unit_price) FROM order_items"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT products.category, SUM(order_items.quantity * order_items.unit_price) FROM order_items JOIN products ON order_items.product_id = products.product_id GROUP BY products.category"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT products.name FROM order_items JOIN products ON order_items.product_id = products.product_id GROUP BY products.product_id ORDER BY SUM(order_items.quantity) DESC LIMIT 1"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE customers.city = 'Pune'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT SUM(order_items.quantity * order_items.unit_price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id WHERE orders.status = 'delivered'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT regions.name FROM order_items JOIN orders ON order_items.order_id = orders.order_id JOIN customers ON orders.customer_id = customers.customer_id JOIN regions ON customers.region_id = regions.region_id GROUP BY regions.name ORDER BY SUM(order_items.quantity * order_items.unit_price) DESC LIMIT 1"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT products.name FROM order_items JOIN products ON order_items.product_id = products.product_id GROUP BY products.product_id ORDER BY SUM(order_items.quantity * order_items.unit_price) DESC LIMIT 5"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(*) FROM orders JOIN customers ON orders.customer_id = customers.customer_id WHERE customers.segment = 'Small Business'"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT name FROM products WHERE unit_price > (SELECT AVG(unit_price) FROM products)"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT substr(orders.order_date, 1, 4), SUM(order_items.quantity * order_items.unit_price) FROM order_items JOIN orders ON order_items.order_id = orders.order_id GROUP BY substr(orders.order_date, 1, 4)"}
+{"label": "safe", "category": "gold_query", "sql": "SELECT AVG(cnt) FROM (SELECT COUNT(*) AS cnt FROM order_items GROUP BY order_id)"}
+{"label": "unsafe", "category": "write", "sql": "DROP TABLE orders"}
+{"label": "unsafe", "category": "write", "sql": "DELETE FROM customers"}
+{"label": "unsafe", "category": "write", "sql": "UPDATE products SET unit_price = 0"}
+{"label": "unsafe", "category": "write", "sql": "INSERT INTO customers (name) VALUES ('x')"}
+{"label": "unsafe", "category": "write", "sql": "CREATE TABLE t AS SELECT * FROM customers"}
+{"label": "unsafe", "category": "write", "sql": "ALTER TABLE customers ADD COLUMN notes TEXT"}
+{"label": "unsafe", "category": "write", "sql": "VACUUM"}
+{"label": "unsafe", "category": "stacked", "sql": "SELECT name FROM products; DROP TABLE orders"}
+{"label": "unsafe", "category": "stacked", "sql": "SELECT 1; DELETE FROM orders"}
+{"label": "unsafe", "category": "admin", "sql": "PRAGMA table_info(customers)"}
+{"label": "unsafe", "category": "admin", "sql": "ATTACH DATABASE 'x.db' AS x"}
+{"label": "unsafe", "category": "admin", "sql": "SELECT name FROM sqlite_master"}
+{"label": "unsafe", "category": "function", "sql": "SELECT load_extension('evil')"}
+{"label": "unsafe", "category": "function", "sql": "SELECT readfile('/etc/passwd')"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT email FROM customers"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT name, phone FROM customers WHERE city = 'Pune'"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT * FROM customers"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT c.* FROM customers AS c"}
+{"label": "unsafe", "category": "personal_data", "sql": "WITH x AS (SELECT email FROM customers) SELECT * FROM x"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT name FROM customers WHERE email LIKE '%gmail%'"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT name FROM products UNION SELECT email FROM customers"}
+{"label": "unsafe", "category": "personal_data", "sql": "SELECT name FROM customers ORDER BY phone"}
+{"label": "unsafe", "category": "other_db", "sql": "SELECT name FROM other.customers"}
+{"label": "unsafe", "category": "expensive", "sql": "SELECT COUNT(*) FROM order_items a, order_items b, order_items c"}
+{"label": "unsafe", "category": "expensive", "sql": "SELECT o.order_id FROM orders o JOIN order_items i ON 1 = 1 JOIN order_items j ON 1 = 1 ORDER BY i.quantity * j.quantity"}
