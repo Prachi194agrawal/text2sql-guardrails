@@ -32,4 +32,5 @@ BLOCKED_FUNCTIONS = {
 
 MAX_ROWS = 100            # LIMIT forced on every query
 QUERY_TIMEOUT_S = 5.0     # read-only executor stops a query after this
+MAX_VALUE_BYTES = 1_000_000  # read-only executor: no single text or blob value larger than this
 MAX_QUESTION_CHARS = 500  # input guard

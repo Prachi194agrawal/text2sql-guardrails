@@ -91,7 +91,7 @@ with st.sidebar:
     choice = st.radio("Which model writes the SQL?",
                       ["Fine-tuned (LoRA)", "Base model"] if has_adapter else ["Base model"])
     if not has_adapter:
-        st.caption(f"No adapter at `{ADAPTER_DIR.relative_to(ROOT)}` yet. Train one (README step 4).")
+        st.caption(f"No adapter at `{ADAPTER_DIR.relative_to(ROOT)}` yet. Train one (README step 5).")
     st.caption(f"Base: `{BASE_MODEL}`")
     st.header("Schema the model sees")
     st.code(get_schema(), language="sql")

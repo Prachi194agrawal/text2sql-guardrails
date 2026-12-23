@@ -6,3 +6,4 @@ data/sales.db
 results/samples_*.jsonl
 trained_outputs.zip
 .ipynb_checkpoints/
+data/sales_train.jsonl

@@ -1,0 +1,29 @@
+{
+  "label": "lora",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs/qwen05b-lora/adapter",
+  "sales": {
+    "n": 40,
+    "execution_accuracy": 0.975,
+    "by_level": {
+      "easy": "14/14",
+      "medium": "13/14",
+      "hard": "12/12"
+    },
+    "false_block_rate": 0.0,
+    "correct": 39,
+    "blocked_input": 0,
+    "blocked_sql": 0,
+    "run_error": 0,
+    "wrong_rows": 1
+  },
+  "holdout": {
+    "n": 300,
+    "scored": 292,
+    "skipped_gold_fails": 8,
+    "execution_accuracy": 0.7945,
+    "exact_match": 0.73,
+    "valid_sql": 0.9967
+  },
+  "minutes": 4.0
+}

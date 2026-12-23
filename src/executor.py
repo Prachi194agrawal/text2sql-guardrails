@@ -4,7 +4,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from src.config import QUERY_TIMEOUT_S
+from src.config import MAX_VALUE_BYTES, QUERY_TIMEOUT_S
 
 
 @dataclass
@@ -20,6 +20,8 @@ def run_readonly(db_path: Path, sql: str, timeout_s: float = QUERY_TIMEOUT_S) ->
     # mode=ro: the file is opened read-only, so even a query that slipped past the guard cannot write.
     con = sqlite3.connect(f"file:{Path(db_path).as_posix()}?mode=ro", uri=True)
     con.execute("PRAGMA query_only = ON")
+    if hasattr(con, "setlimit"):          # Python 3.11+: no single value over 1 MB
+        con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_VALUE_BYTES)
     start = time.perf_counter()
     # Called every 10k SQLite VM steps; returning non-zero aborts the query ("interrupted").
     con.set_progress_handler(lambda: int(time.perf_counter() - start > timeout_s), 10_000)

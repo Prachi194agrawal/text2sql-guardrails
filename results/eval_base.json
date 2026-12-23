@@ -1,0 +1,29 @@
+{
+  "label": "base",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "sales": {
+    "n": 40,
+    "execution_accuracy": 0.625,
+    "by_level": {
+      "easy": "13/14",
+      "medium": "7/14",
+      "hard": "5/12"
+    },
+    "false_block_rate": 0.05,
+    "correct": 25,
+    "blocked_input": 0,
+    "blocked_sql": 2,
+    "run_error": 7,
+    "wrong_rows": 6
+  },
+  "holdout": {
+    "n": 300,
+    "scored": 292,
+    "skipped_gold_fails": 8,
+    "execution_accuracy": 0.4452,
+    "exact_match": 0.38,
+    "valid_sql": 0.9867
+  },
+  "minutes": 4.6
+}

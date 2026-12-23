@@ -1,0 +1,132 @@
+{
+  "n": 40,
+  "correct": 16,
+  "execution_accuracy": 0.4,
+  "by_level": {
+    "easy": "5/14",
+    "hard": "5/12",
+    "medium": "6/14"
+  },
+  "wrong": [
+    {
+      "question": "How many customers are there?",
+      "pred": "SELECT COUNT(DISTINCT T1.customer_id) FROM orders AS T1 JOIN customers AS T2 ON T1.customer_id = T2.customer_id",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "How many products are in the Electronics category?",
+      "pred": "SELECT COUNT(DISTINCT T1.product_id) FROM products AS T1 INNER JOIN order_items AS T2 ON T1.product_id = T2.product_id WHERE T1.category = 'Electronics'",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "List the names of all regions.",
+      "pred": "SELECT DISTINCT region_name FROM regions;",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "What is the most expensive product?",
+      "pred": "SELECT T1.name FROM products AS T1 JOIN order_items AS T2 ON T1.product_id = T2.product_id GROUP BY T1.product_id ORDER BY SUM(T2.quantity * T2.unit_price) DESC LIMIT 1",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "How many customers live in Mumbai?",
+      "pred": "SELECT COUNT(DISTINCT T1.customer_id) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.city = 'Mumbai'",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "How many customers are in the Corporate segment?",
+      "pred": "SELECT COUNT(DISTINCT T1.customer_id) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.customer_id WHERE T2.segment = 'Corporate'",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "What is the cheapest product in the Furniture category?",
+      "pred": "SELECT T1.name FROM products AS T1 JOIN order_items AS T2 ON T1.product_id = T2.product_id WHERE T1.category = 'Furniture' ORDER BY T2.unit_price ASC LIMIT 1",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "How many orders were placed in 2025?",
+      "pred": "SELECT COUNT(DISTINCT o.order_id) FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE strftime('%Y', o.order_date) = '2025'",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "List the names of products in the Software category.",
+      "pred": "SELECT DISTINCT p.name \nFROM products p\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE p.category = 'Software';",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "What is the average product price in each category?",
+      "pred": "SELECT AVG(products.unit_price) AS avg_product_price, categories.category FROM products JOIN order_items ON products.product_id = order_items.product_id JOIN categories ON products.category_id = categories.category_id GROUP BY categories.category;",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "How many customers are in the North region?",
+      "pred": "SELECT COUNT(DISTINCT T1.customer_id) FROM regions AS T1 INNER JOIN customers AS T2 ON T1.region_id = T2.region_id WHERE T1.name LIKE 'North%'",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "How many customers are there in each region?",
+      "pred": "SELECT region_id, COUNT(DISTINCT customer_id) FROM customers GROUP BY region_id",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "How many orders has the customer with id 10 placed?",
+      "pred": "SELECT COUNT(DISTINCT o.order_id) FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.customer_id = 10",
+      "was_correct_on_normal_data": true
+    },
+    {
+      "question": "How many customers signed up in 2023?",
+      "pred": "SELECT COUNT(DISTINCT T1.customer_id) FROM orders AS T1 INNER JOIN customers AS T2 ON T1.customer_id = T2.customer_id WHERE strftime('%Y', T1.signup_date) = '2023'",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "Which cities are in the South region?",
+      "pred": "SELECT DISTINCT T1.city FROM regions AS T1 JOIN customers AS T2 ON T1.region_id = T2.region_id JOIN orders AS T3 ON T2.customer_id = T3.customer_id JOIN order_items AS T4 ON T3.order_id = T4.order_id WHERE T1.name LIKE 'South%'",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "How many delivered orders were placed in 2024?",
+      "pred": "SELECT COUNT(DISTINCT o.order_id) FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE strftime('%Y', o.order_date) = '2024'",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "List the categories whose average product price is above 5000.",
+      "pred": "SELECT DISTINCT T1.category \nFROM (\n    SELECT AVG(T2.unit_price) AS avg_price\n    FROM orders O\n    JOIN order_items IO ON O.order_id = IO.order_id\n    JOIN products P ON IO.product_id = P.product_id\n    GROUP BY P.category\n) AS T1\nJOIN products P ON T1.category = P.category\nWHERE T1.avg_price > 5000;",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "What is the total revenue for each product category?",
+      "pred": "SELECT p.category, SUM(o.quantity * i.unit_price) AS total_revenue\nFROM products p\nJOIN order_items o ON p.product_id = o.product_id\nJOIN orders o1 ON o.order_id = o1.order_id\nGROUP BY p.category;",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "What is the total revenue from delivered orders?",
+      "pred": "SELECT SUM(T2.unit_price * T1.quantity) AS total_revenue FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id WHERE T1.status = 'delivered' GROUP BY T1.order_id",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "Which region has generated the most revenue?",
+      "pred": "SELECT r.name FROM regions AS r JOIN (\n    SELECT o.customer_id, SUM(i.quantity * i.unit_price) as total_revenue\n    FROM order_items AS i\n    JOIN orders AS o ON i.order_id = o.order_id\n    GROUP BY o.customer_id\n    ORDER BY total_revenue DESC\n    LIMIT 1\n) AS t ON r.region_id = t.customer_id",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "What are the top 5 products by revenue?",
+      "pred": "SELECT p.name, SUM(o.quantity * o.unit_price) AS total_revenue\nFROM products p\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nGROUP BY p.product_id\nORDER BY total_revenue DESC\nLIMIT 5;",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "Which products cost more than the average product price?",
+      "pred": "SELECT DISTINCT p.name FROM products p JOIN order_items oi ON p.product_id = oi.product_id WHERE oi.quantity > (SELECT AVG(unit_price) FROM products)",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "How many distinct customers have placed at least one order?",
+      "pred": "SELECT COUNT(DISTINCT T1.customer_id) FROM orders AS T1 JOIN order_items AS T2 ON T1.order_id = T2.order_id GROUP BY T1.customer_id HAVING COUNT(T2.product_id) > 0",
+      "was_correct_on_normal_data": false
+    },
+    {
+      "question": "What is the average number of items per order?",
+      "pred": "SELECT AVG(quantity) FROM order_items WHERE order_id IN (SELECT order_id FROM orders GROUP BY order_id HAVING COUNT(*) > 1)",
+      "was_correct_on_normal_data": false
+    }
+  ]
+}

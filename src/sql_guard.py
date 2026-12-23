@@ -5,16 +5,23 @@ Checks, in order:
   2. statement is a SELECT (or UNION / WITH ... SELECT), with no write/admin statement anywhere inside
   3. no blocked functions (file access, extension loading, ...)
   4. only allowlisted tables, no attached/other schemas, no sqlite_master
-  5. only allowlisted columns; email/phone never; no SELECT * on a table that has hidden columns
+  5. only allowlisted columns; email/phone never (also not in JOIN ... USING); no SELECT * on a table
+     that has hidden columns; then every column is matched to its real table and checked against
+     that table's list, so SELECT * and a column with the same name in another table cannot leak
   6. LIMIT forced to at most MAX_ROWS
 """
+import sqlite3
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 import sqlglot
 from sqlglot import exp
-from sqlglot.errors import ParseError
+from sqlglot.errors import OptimizeError, ParseError
+from sqlglot.optimizer.qualify import qualify
+from sqlglot.optimizer.scope import traverse_scope
 
-from src.config import ALLOWED_COLUMNS, BLOCKED_COLUMNS, BLOCKED_FUNCTIONS, MAX_ROWS
+from src.config import ALLOWED_COLUMNS, BLOCKED_COLUMNS, BLOCKED_FUNCTIONS, MAX_ROWS, SALES_DB
 
 # Statement types that must never appear anywhere in the tree.
 _WRITE_TYPES = tuple(
@@ -40,6 +47,31 @@ class SqlGuardResult:
 
 def _block(reason: str, passed: list[str], sql: str = "") -> SqlGuardResult:
     return SqlGuardResult(ok=False, reason=reason, sql=sql, passed=passed)
+
+
+@lru_cache
+def real_columns(db_path: Path = SALES_DB) -> dict[str, dict[str, str]]:
+    """Every column that really exists, hidden ones included: {table: {column: type}}."""
+    if not Path(db_path).exists():        # database not built yet: only the allowed columns are known
+        return {t: {c: "TEXT" for c in cols} for t, cols in ALLOWED_COLUMNS.items()}
+    con = sqlite3.connect(f"file:{Path(db_path).as_posix()}?mode=ro", uri=True)
+    try:
+        tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+        return {t: {r[1]: r[2] for r in con.execute(f'PRAGMA table_info("{t}")')} for t in tables}
+    finally:
+        con.close()
+
+
+def hidden_column(tree: exp.Expression, columns: dict, allowed: dict[str, set[str]]) -> str:
+    """Write the real table in front of every column (this also expands * and USING), then check
+    table and column together. Returns the first column that is not allowed, or ""."""
+    tree = qualify(tree.copy(), schema=columns, dialect="sqlite")
+    for scope in traverse_scope(tree):
+        for col in scope.columns:
+            table = scope.sources.get(col.table)
+            if isinstance(table, exp.Table) and col.name.lower() not in allowed.get(table.name.lower(), set()):
+                return f"{table.name}.{col.name}"
+    return ""
 
 
 def check_sql(sql: str, allowed: dict[str, set[str]] = ALLOWED_COLUMNS,
@@ -102,6 +134,10 @@ def check_sql(sql: str, allowed: dict[str, set[str]] = ALLOWED_COLUMNS,
             return _block(f"column holds personal data and is not allowed: {col.name}", passed, sql)
         if name not in visible and name not in aliases:
             return _block(f"column not allowed or unknown: {col.sql()}", passed, sql)
+    # JOIN ... USING(email) stores the name as an Identifier, not a Column, so check every name too.
+    for ident in tree.find_all(exp.Identifier):
+        if ident.name.lower() in BLOCKED_COLUMNS:
+            return _block(f"column holds personal data and is not allowed: {ident.name}", passed, sql)
     for star in tree.find_all(exp.Star):
         if isinstance(star.parent, exp.Count):
             continue
@@ -109,6 +145,12 @@ def check_sql(sql: str, allowed: dict[str, set[str]] = ALLOWED_COLUMNS,
         if hidden:
             return _block(f"SELECT * on {', '.join(sorted(hidden))} would expose personal data; "
                           "name the columns instead", passed, sql)
+    try:
+        hidden = hidden_column(tree, real_columns(), allowed)
+    except OptimizeError as e:
+        return _block(f"column unknown or unclear: {str(e).splitlines()[0][:120]}", passed, sql)
+    if hidden:
+        return _block(f"column not allowed: {hidden}", passed, sql)
     passed.append("columns on allowlist (no personal data)")
 
     # 6. force LIMIT
